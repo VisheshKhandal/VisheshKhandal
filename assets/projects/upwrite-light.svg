@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="330" viewBox="0 0 560 330" role="img" aria-labelledby="uw-t uw-d">
+  <title id="uw-t">Upwrite — Conceptual Product Illustration</title>
+  <desc id="uw-d">Overlapping reading and writing interface sheets in restrained forest green and ivory with subtle document-layer movement and a connected note workflow.</desc>
+  <defs>
+    <radialGradient id="uwGlow" cx="56%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#3A634C" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#EDF2EE" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="uwClip"><rect x="1" y="1" width="558" height="328" rx="16"/></clipPath>
+  </defs>
+  <style>
+    @keyframes uwRear { 0%,100% { transform: translateY(0px) rotate(-2.5deg); } 50% { transform: translateY(-7px) rotate(-1.5deg); } }
+    @keyframes uwMain { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @keyframes uwSide { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(6px); } }
+    @keyframes uwHighlight { 0%,100% { width: 32px; } 50% { width: 142px; } }
+    .uw-rear { animation: uwRear 6.4s ease-in-out infinite; transform-origin: 180px 175px; }
+    .uw-main { animation: uwMain 6.4s ease-in-out -1.6s infinite; }
+    .uw-side { animation: uwSide 6.4s ease-in-out -0.8s infinite; }
+    .uw-hl { animation: uwHighlight 6.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .uw-rear, .uw-main, .uw-side, .uw-hl { animation: none !important; }
+    }
+  </style>
+
+  <g clip-path="url(#uwClip)">
+    <rect x="0" y="0" width="560" height="330" fill="#EDF2EE"/>
+    <rect x="0" y="0" width="560" height="330" fill="url(#uwGlow)"/>
+
+    <!-- Back reading sheet -->
+    <g class="uw-rear">
+      <rect x="52" y="70" width="212" height="196" rx="11" fill="#F7F8F5" stroke="#C7D4CA" stroke-width="1.2" opacity="0.9"/>
+      <rect x="76" y="98" width="92" height="6" rx="3" fill="#C7D4CA"/>
+      <rect x="76" y="116" width="154" height="4.5" rx="2" fill="#C7D4CA" opacity="0.72"/>
+      <rect x="76" y="130" width="142" height="4.5" rx="2" fill="#C7D4CA" opacity="0.6"/>
+      <rect x="76" y="144" width="150" height="4.5" rx="2" fill="#C7D4CA" opacity="0.5"/>
+    </g>
+
+    <!-- Primary writing & reading interface -->
+    <g class="uw-main">
+      <rect x="116" y="54" width="276" height="224" rx="12" fill="#FFFEFA" stroke="#3A634C" stroke-width="1.3"/>
+      <!-- Minimal top bar -->
+      <circle cx="138" cy="76" r="3" fill="#C7D4CA"/>
+      <circle cx="150" cy="76" r="3" fill="#C7D4CA"/>
+      <line x1="116" y1="92" x2="392" y2="92" stroke="#C7D4CA" stroke-width="1"/>
+      <!-- Title & prose blocks -->
+      <rect x="142" y="112" width="116" height="8" rx="4" fill="#28322C" opacity="0.88"/>
+      <rect x="142" y="138" width="220" height="5" rx="2.5" fill="#28322C" opacity="0.24"/>
+      <rect x="142" y="152" width="204" height="5" rx="2.5" fill="#28322C" opacity="0.20"/>
+      <!-- Highlighted passage sweeping softly -->
+      <rect x="142" y="168" width="166" height="15" rx="3.5" fill="#3A634C" opacity="0.14"/>
+      <rect class="uw-hl" x="142" y="168" width="90" height="15" rx="3.5" fill="#3A634C" opacity="0.28"/>
+      <rect x="142" y="173" width="194" height="5" rx="2.5" fill="#28322C" opacity="0.52"/>
+      <rect x="142" y="198" width="212" height="5" rx="2.5" fill="#28322C" opacity="0.22"/>
+      <rect x="142" y="212" width="174" height="5" rx="2.5" fill="#28322C" opacity="0.18"/>
+      <line x1="142" y1="240" x2="366" y2="240" stroke="#C7D4CA" stroke-width="1"/>
+      <rect x="142" y="253" width="64" height="5" rx="2.5" fill="#3A634C" opacity="0.65"/>
+      <rect x="316" y="253" width="50" height="5" rx="2.5" fill="#C7D4CA"/>
+    </g>
+
+    <!-- Connected knowledge note card -->
+    <g class="uw-side">
+      <path d="M 392,174 C 414,174 416,136 436,136" fill="none" stroke="#3A634C" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.8"/>
+      <circle cx="392" cy="174" r="3" fill="#3A634C"/>
+      <circle r="2.8" fill="#3A634C">
+        <animateMotion dur="3.6s" repeatCount="indefinite" path="M 392,174 C 414,174 416,136 436,136"/>
+        <animate attributeName="opacity" values="0;1;0" dur="3.6s" repeatCount="indefinite"/>
+      </circle>
+      <rect x="424" y="96" width="108" height="104" rx="10" fill="#FFFEFA" stroke="#C7D4CA" stroke-width="1.2"/>
+      <circle cx="442" cy="118" r="4" fill="#A95C39"/>
+      <rect x="454" y="114" width="54" height="6" rx="3" fill="#28322C" opacity="0.72"/>
+      <rect x="438" y="138" width="78" height="4.5" rx="2" fill="#28322C" opacity="0.28"/>
+      <rect x="438" y="152" width="68" height="4.5" rx="2" fill="#28322C" opacity="0.22"/>
+      <rect x="438" y="166" width="72" height="4.5" rx="2" fill="#28322C" opacity="0.20"/>
+      <rect x="438" y="182" width="42" height="4" rx="2" fill="#3A634C" opacity="0.58"/>
+    </g>
+
+    <text x="536" y="308" text-anchor="end" fill="#6E7781" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" letter-spacing="0.8">CONCEPTUAL PREVIEW</text>
+  </g>
+  <rect x="1" y="1" width="558" height="328" rx="16" fill="none" stroke="#C7D4CA" stroke-width="1.2"/>
+</svg>

@@ -1,0 +1,83 @@
+name: Update Dynamic Profile Assets
+
+on:
+  schedule:
+    # Daily refresh at 06:00 UTC
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-profile-assets
+  cancel-in-progress: true
+
+jobs:
+  build-and-publish:
+    name: Generate activity & contribution snake SVGs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Generate GitHub activity & language snapshot SVGs (dark & light)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p dist
+          python scripts/generate_activity.py \
+            --username "${{ github.repository_owner }}" \
+            --out-dir dist
+
+      - name: Generate contribution snake SVGs (soft coral snake & muted green cells)
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          outputs: |
+            dist/snake-dark.svg?palette=github-dark&color_snake=#e5a181&color_dots=#1b222c,#244238,#326352,#4b8f78,#91c9b6
+            dist/snake-light.svg?palette=github-light&color_snake=#a95c39&color_dots=#ebeef2,#cbe3d9,#8bc2ae,#529b81,#377b64
+
+      - name: Validate generated SVGs
+        run: |
+          ls -lh dist/
+          python -c "
+          import pathlib, xml.etree.ElementTree as ET
+          for name in ('activity-dark.svg', 'activity-light.svg', 'snake-dark.svg', 'snake-light.svg'):
+              p = pathlib.Path('dist') / name
+              assert p.is_file() and p.stat().st_size > 500, f'Missing or empty: {p}'
+              ET.parse(p)
+          print('All 4 dynamic V4 SVGs are valid XML.')
+          "
+
+      - name: Publish generated assets to output branch
+        run: |
+          set -euo pipefail
+          STAGE_DIR="$(mktemp -d)"
+          trap 'rm -rf "$STAGE_DIR"' EXIT
+          cp -r dist/. "$STAGE_DIR/"
+          touch "$STAGE_DIR/.nojekyll"
+
+          cd "$STAGE_DIR"
+          git init -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: update profile activity SVGs ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+
+          ORIGIN_URL="$(git -C "${GITHUB_WORKSPACE}" remote get-url origin)"
+          git remote add origin "$ORIGIN_URL"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${{ secrets.GITHUB_TOKEN }}" | base64 -w0)" \
+            push --force origin output

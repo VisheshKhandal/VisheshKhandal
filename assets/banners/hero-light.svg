@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="hero-t hero-d">
+  <title id="hero-t">Vishesh Khandal — Full-Stack Developer</title>
+  <desc id="hero-d">Hero banner reading Hello, I'm Vishesh Khandal. Full-Stack Developer, Backend and Software Engineering, B.Tech ECE, JECRC, 2028, paired with an animated three-dimensional code bracket symbol.</desc>
+  <defs>
+    <radialGradient id="artGlow" cx="76%" cy="50%" r="34%">
+      <stop offset="0%" stop-color="#3068A6" stop-opacity="0.08"/>
+      <stop offset="55%" stop-color="#A95C39" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#F6F8FA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sigLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3068A6"/>
+      <stop offset="68%" stop-color="#3068A6"/>
+      <stop offset="68%" stop-color="#A95C39"/>
+      <stop offset="100%" stop-color="#A95C39"/>
+    </linearGradient>
+    <linearGradient id="outlineTrail" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3068A6"/>
+      <stop offset="55%" stop-color="#A95C39"/>
+      <stop offset="100%" stop-color="#3068A6"/>
+    </linearGradient>
+    <pattern id="mathGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#DCE4EC" stroke-width="0.7" opacity="0.72"/>
+    </pattern>
+    <clipPath id="heroClip"><rect x="1" y="1" width="1198" height="358" rx="16"/></clipPath>
+    <clipPath id="artClip"><rect x="799.0" y="61.0" width="238.0" height="238.0" rx="28.0"/></clipPath>
+  </defs>
+  <style>
+    @keyframes floatBrk {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes floatSl {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes traceLoop {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -904; }
+    }
+    @keyframes shadowBreath {
+      0%, 100% { transform: scaleX(1); opacity: 0.24; }
+      50% { transform: scaleX(0.92); opacity: 0.16; }
+    }
+    .sym-l { animation: floatBrk 7.0s ease-in-out infinite; }
+    .sym-s { animation: floatSl 7.0s ease-in-out -1.2s infinite; }
+    .sym-r { animation: floatBrk 7.0s ease-in-out -2.4s infinite; }
+    .art-trace { animation: traceLoop 7.0s linear infinite; }
+    .art-shadow { animation: shadowBreath 7.0s ease-in-out infinite; transform-origin: 918px 264px; }
+    @media (prefers-reduced-motion: reduce) {
+      .sym-l, .sym-s, .sym-r, .art-trace, .art-shadow { animation: none !important; }
+    }
+  </style>
+
+  <g clip-path="url(#heroClip)">
+    <rect x="0" y="0" width="1200" height="360" fill="#F6F8FA"/>
+    <rect x="0" y="0" width="1200" height="360" fill="url(#artGlow)"/>
+
+    <!-- Left Split Composition -->
+    <g>
+      <text x="72" y="92" fill="#57606A" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="500" letter-spacing="2.6">HELLO, I'M</text>
+
+      <text x="72" y="158" fill="#24292F" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="56" font-weight="600" letter-spacing="-1.5">Vishesh Khandal<tspan fill="#A95C39">.</tspan></text>
+
+      <!-- Short signature line combining soft blue and muted coral -->
+      <rect x="72" y="176" width="66" height="3" rx="1.5" fill="#3068A6"/>
+      <rect x="144" y="176" width="24" height="3" rx="1.5" fill="#A95C39"/>
+
+      <text x="72" y="216" fill="#24292F" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="22.5" font-weight="500" letter-spacing="-0.2">Full-Stack Developer</text>
+      <text x="72" y="246" fill="#57606A" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400">Backend &amp; Software Engineering</text>
+
+      <text x="72" y="294" fill="#6E7781" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" letter-spacing="0.4">B.Tech ECE · JECRC · 2028</text>
+    </g>
+
+    <!-- Right Custom 3D Abstract </> Artwork -->
+    <g>
+      <!-- Panel base + faint mathematical grid -->
+      <g clip-path="url(#artClip)">
+        <rect x="799.0" y="61.0" width="238.0" height="238.0" fill="#EAF0F6" opacity="0.62"/>
+        <rect x="799.0" y="61.0" width="238.0" height="238.0" fill="url(#mathGrid)"/>
+        <!-- Faint center drafting crosshairs -->
+        <line x1="918" y1="61.0" x2="918" y2="299.0" stroke="#DCE4EC" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="799.0" y1="180" x2="1037.0" y2="180" stroke="#DCE4EC" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="827.0" y1="61.0" x2="827.0" y2="67.0" stroke="#DCE4EC" stroke-width="1"/><line x1="799.0" y1="89.0" x2="805.0" y2="89.0" stroke="#DCE4EC" stroke-width="1"/><line x1="859.0" y1="61.0" x2="859.0" y2="67.0" stroke="#DCE4EC" stroke-width="1"/><line x1="799.0" y1="121.0" x2="805.0" y2="121.0" stroke="#DCE4EC" stroke-width="1"/><line x1="891.0" y1="61.0" x2="891.0" y2="67.0" stroke="#DCE4EC" stroke-width="1"/><line x1="799.0" y1="153.0" x2="805.0" y2="153.0" stroke="#DCE4EC" stroke-width="1"/><line x1="923.0" y1="61.0" x2="923.0" y2="67.0" stroke="#DCE4EC" stroke-width="1"/><line x1="799.0" y1="185.0" x2="805.0" y2="185.0" stroke="#DCE4EC" stroke-width="1"/><line x1="955.0" y1="61.0" x2="955.0" y2="67.0" stroke="#DCE4EC" stroke-width="1"/><line x1="799.0" y1="217.0" x2="805.0" y2="217.0" stroke="#DCE4EC" stroke-width="1"/><line x1="987.0" y1="61.0" x2="987.0" y2="67.0" stroke="#DCE4EC" stroke-width="1"/><line x1="799.0" y1="249.0" x2="805.0" y2="249.0" stroke="#DCE4EC" stroke-width="1"/>
+        <!-- Grounded ambient shadow -->
+        <ellipse class="art-shadow" cx="918" cy="264" rx="78" ry="11" fill="#A8B5C4"/>
+      </g>
+
+      <!-- Static subtle hairline outline -->
+      <rect x="799.0" y="61.0" width="238.0" height="238.0" rx="28.0" fill="none" stroke="#D8DEE4" stroke-width="1.2"/>
+      <!-- Thin travelling accent outline -->
+      <rect class="art-trace" x="799.0" y="61.0" width="238.0" height="238.0" rx="28.0" fill="none"
+            stroke="url(#outlineTrail)" stroke-width="2" stroke-linecap="round"
+            stroke-dasharray="138 766"/>
+
+      <!-- 3D Extruded Code Brackets & Central Coral Slash -->
+      <g class="sym-l"><g><polygon points="872.0,139.0 884.0,151.0 847.0,185.0 884.0,219.0 872.0,231.0 823.0,185.0" fill="#214975" opacity="0.9"/><polygon points="863.0,129.0 875.0,141.0 884.0,151.0 872.0,139.0" fill="#4E82BD" stroke="#3068A6" stroke-width="0.4" stroke-linejoin="round"/><polygon points="875.0,141.0 838.0,175.0 847.0,185.0 884.0,151.0" fill="#214975" stroke="#3068A6" stroke-width="0.4" stroke-linejoin="round"/><polygon points="838.0,175.0 875.0,209.0 884.0,219.0 847.0,185.0" fill="#4E82BD" stroke="#3068A6" stroke-width="0.4" stroke-linejoin="round"/><polygon points="875.0,209.0 863.0,221.0 872.0,231.0 884.0,219.0" fill="#214975" stroke="#3068A6" stroke-width="0.4" stroke-linejoin="round"/><polygon points="863.0,221.0 814.0,175.0 823.0,185.0 872.0,231.0" fill="#214975" stroke="#3068A6" stroke-width="0.4" stroke-linejoin="round"/><polygon points="814.0,175.0 863.0,129.0 872.0,139.0 823.0,185.0" fill="#4E82BD" stroke="#3068A6" stroke-width="0.4" stroke-linejoin="round"/><polygon points="863.0,129.0 875.0,141.0 838.0,175.0 875.0,209.0 863.0,221.0 814.0,175.0" fill="#3068A6" stroke="#3068A6" stroke-width="0.8" stroke-linejoin="round"/></g></g>
+      <g class="sym-s"><g><polygon points="932.0,125.0 949.0,125.0 911.0,245.0 894.0,245.0" fill="#7A3F24" opacity="0.9"/><polygon points="923.0,115.0 940.0,115.0 949.0,125.0 932.0,125.0" fill="#C47D5B" stroke="#A95C39" stroke-width="0.4" stroke-linejoin="round"/><polygon points="940.0,115.0 902.0,235.0 911.0,245.0 949.0,125.0" fill="#7A3F24" stroke="#A95C39" stroke-width="0.4" stroke-linejoin="round"/><polygon points="902.0,235.0 885.0,235.0 894.0,245.0 911.0,245.0" fill="#7A3F24" stroke="#A95C39" stroke-width="0.4" stroke-linejoin="round"/><polygon points="885.0,235.0 923.0,115.0 932.0,125.0 894.0,245.0" fill="#C47D5B" stroke="#A95C39" stroke-width="0.4" stroke-linejoin="round"/><polygon points="923.0,115.0 940.0,115.0 902.0,235.0 885.0,235.0" fill="#A95C39" stroke="#A95C39" stroke-width="0.8" stroke-linejoin="round"/></g></g>
+      <g class="sym-r"><g><polygon points="974.0,139.0 1023.0,185.0 974.0,231.0 962.0,219.0 999.0,185.0 962.0,151.0" fill="#214975" opacity="0.9"/><polygon points="965.0,129.0 1014.0,175.0 1023.0,185.0 974.0,139.0" fill="#4E82BD" stroke="#3068A6" stroke-width="0.4" stroke-linejoin="round"/><polygon points="1014.0,175.0 965.0,221.0 974.0,231.0 1023.0,185.0" fill="#214975" stroke="#3068A6" stroke-width="0.4" stroke-linejoin="round"/><polygon points="965.0,221.0 953.0,209.0 962.0,219.0 974.0,231.0" fill="#214975" stroke="#3068A6" stroke-width="0.4" stroke-linejoin="round"/><polygon points="953.0,209.0 990.0,175.0 999.0,185.0 962.0,219.0" fill="#4E82BD" stroke="#3068A6" stroke-width="0.4" stroke-linejoin="round"/><polygon points="990.0,175.0 953.0,141.0 962.0,151.0 999.0,185.0" fill="#214975" stroke="#3068A6" stroke-width="0.4" stroke-linejoin="round"/><polygon points="953.0,141.0 965.0,129.0 974.0,139.0 962.0,151.0" fill="#4E82BD" stroke="#3068A6" stroke-width="0.4" stroke-linejoin="round"/><polygon points="965.0,129.0 1014.0,175.0 965.0,221.0 953.0,209.0 990.0,175.0 953.0,141.0" fill="#3068A6" stroke="#3068A6" stroke-width="0.8" stroke-linejoin="round"/></g></g>
+    </g>
+  </g>
+
+  <rect x="1" y="1" width="1198" height="358" rx="16" fill="none" stroke="#D8DEE4" stroke-width="1.2"/>
+</svg>
