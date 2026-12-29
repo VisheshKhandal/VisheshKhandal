@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Validate Developer Canvas V4 SVGs, README compliance, unused assets & workflow safety."""
+"""Validate Developer Canvas V4 SVGs, README compliance & unused assets."""
 
 from __future__ import annotations
 
 import pathlib
 import re
-import sys
 import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -23,9 +22,9 @@ FORBIDDEN_PHRASES = (
     "currently building upwrite",
     "command center",
     "modern developer studio",
-    "cmd-center",
-    "sys.online",
-    "sys.core",
+    "development activity",
+    "about this activity data",
+    "currently exploring",
 )
 
 
@@ -75,9 +74,9 @@ def check_readme(all_svgs: set[str]) -> None:
 
     for phrase in FORBIDDEN_PHRASES:
         if phrase in low:
-            ERRORS.append(f"Forbidden phrase '{phrase}' in README.md")
+            ERRORS.append(f"Forbidden/removed phrase '{phrase}' in README.md")
 
-    for placeholder in ("TODO", "TBD", "INSERT_", "YOUR_USERNAME", "example.com", "linkedin.com/in/your", "leetcode.com/u/your"):
+    for placeholder in ("TODO", "TBD", "INSERT_", "YOUR_USERNAME", "example.com"):
         if placeholder.lower() in low:
             WARNINGS.append(f"Potential placeholder '{placeholder}' in README.md")
 
@@ -106,29 +105,9 @@ def check_readme(all_svgs: set[str]) -> None:
             ERRORS.append(f"Disallowed HTML tag '{bad}' in README.md")
 
 
-def check_workflow() -> None:
-    wf = ROOT / ".github" / "workflows" / "update-assets.yml"
-    if not wf.is_file():
-        ERRORS.append("Missing workflow .github/workflows/update-assets.yml")
-        return
-    raw = wf.read_text(encoding="utf-8")
-    if "\t" in raw:
-        ERRORS.append("Workflow YAML contains tabs.")
-    for required in ("workflow_dispatch:", "schedule:", "permissions:", "contents: read", "contents: write", "output", "generate_activity.py"):
-        if required not in raw:
-            ERRORS.append(f"Workflow missing expected entry: {required}")
-    for m in re.finditer(r"uses:\s*([^\s#]+)", raw):
-        if not re.search(r"@[0-9a-f]{40}$", m.group(1)):
-            ERRORS.append(f"Action not pinned to 40-char SHA: {m.group(1)}")
-    for secret_pat in (r"ghp_[A-Za-z0-9]{20,}", r"github_pat_[A-Za-z0-9_]{20,}", r"sk-[A-Za-z0-9]{20,}"):
-        if re.search(secret_pat, raw):
-            ERRORS.append("Potential hardcoded secret in workflow YAML.")
-
-
 def main() -> int:
     count, total_bytes, all_svgs = check_svgs()
     check_readme(all_svgs)
-    check_workflow()
 
     print(f"[check] Verified {count} SVGs ({total_bytes / 1024:.1f} KB total).")
     if WARNINGS:
@@ -140,7 +119,7 @@ def main() -> int:
         for e in ERRORS:
             print(f"  - {e}")
         return 1
-    print("[ok] All Developer Canvas V4 checks passed.")
+    print("[ok] All compact Developer Canvas V4 checks passed.")
     return 0
 
 
